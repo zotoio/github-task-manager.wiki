@@ -66,6 +66,8 @@ There are open standards for local virualized hardware that will continue to pla
 
 Yet another abstraction layer! ...but one tightly coupled to the linux kernel using proven mechanisms.
 
+Lets think of k8s as the hypervisor for containers, as it does a similar job to VM hypervisors, with some extra secretss management and service discoverty magic.
+
 In order to deal with different cloud provider resource management  approaches, this homogeneous abstraction layer will still use specific types of virtual machines provided by AWS or other providers as compute 'nodes'
 
 Once these nodes are attached as a cluster node, we no longer care where it is hosted. It is a similar story for other resource types - each provider has a solution, but they are slightly different, so abstracted so that k8s does not need to deal with platform specific features.
@@ -106,6 +108,8 @@ Docker is currently the defacto standard for 'containers' although k8s is not lo
 
 Docker is based on the concept of LXC 'cgroups' (control groups), which is a linux kernel feature facilitating allocation of resources (cpu/memory/network etc) on a linux system, to sets of privileged tasks in a hierarchical access controlled structure.
 
+Network and resource namespacing is also an important kernel capability that completes the picture of a fully sandboxed execution environment required for sharing infrastructure safely.
+
 This kernel feature was arguably underutilized until Docker TM built tools using this foundation to achieve the benefits of virtual machines, without the overhead of emulating the hardware in addition to the desired application environment.
 
 Docker consists of services and tools to help manage cgroup segmented resources as 'containers' in a way that hierarchies of images can share.
@@ -132,4 +136,4 @@ A key conceptual difference between virtual machines and containers is that cont
 
 K8s is the platform that accepts docker containers as a great way to package code deployments, and provides a platform independant way to achive HA deployments and other advanced features without vendor lock in.
 
-
+Thanks @kelseyhightower for review
