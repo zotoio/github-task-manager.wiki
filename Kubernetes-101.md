@@ -66,7 +66,7 @@ There are open standards for local virualized hardware that will continue to pla
 
 Yet another abstraction layer! ...but one tightly coupled to the linux kernel using proven mechanisms.
 
-Lets think of k8s as the hypervisor for containers, as it does a similar job to VM hypervisors, with some extra secretss management and service discoverty magic.
+Lets think of k8s as the hypervisor for containers, as it does a similar job to VM hypervisors, with some extra secrets management and service discovery magic.
 
 In order to deal with different cloud provider resource management  approaches, this homogeneous abstraction layer will still use specific types of virtual machines provided by AWS or other providers as compute 'nodes'
 
