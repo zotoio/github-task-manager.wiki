@@ -18,7 +18,7 @@ In the beginning, servers were glorified PCs used to share data, then:
 
 ## What is Kubernetes (k8s)?
 
-Kubernetes started life as 'Borg', the Google internal container management system used to serve google services for 10 years before it was enhanced and released as an open source project to the development community.
+Kubernetes was based on the ideas and learning of "Borg", the Google internal container management system used to serve google services for 10 years before it was enhanced and released as an open source project to the development community.
 
 Virtually everything google does runs on this platform or variants thereof.
 
@@ -54,7 +54,11 @@ Virtualization is the foundation of the 'cloud' provider compute resources we se
 In addition to compute virtualisation, these services compete via ancillary services such as network/security infrastructure, storage and specialized services such as vms optimized for machine learning.
 
 ### So what is the the problem with VMs?
-The main issue with VMs aside from performance overheads, is that each approach to virtualise a machine is different, often proprietary, and opaque in the case of cloud providers which each have their own vendor specific apis to manage platform resources. VMs can also be huge to transfer once built/baked.
+The main issue with VMs aside from performance overheads locally (which is less of an issue on cloud services), is that in order to execute a unit of code, there is a bunch of setup required to support the execution.  In the case of a container, the code is ready to execute without futher setup.
+
+Note that this implies that containers work best in single responsibility microservices architectures, which is where we want to head, so we can consider this a plus too.
+
+A side issue is that each approach to virtualise a machine is different, often proprietary, and opaque in the case of cloud providers which each have their own vendor specific apis to manage platform resources. VMs can also be huge to transfer once built/baked.
 
 There are open standards for local virualized hardware that will continue to play a role. Hashicorp in particular created Vagrant for vm abstraction, and Terraform as a DSL to describe cloud services resources, however there are many challenges that are vendor specific and change over time.
 
