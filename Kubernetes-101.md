@@ -1,6 +1,4 @@
-# Kubernetes 101
-
-TL;DR https://cloud.google.com/kubernetes-engine/kubernetes-comic/
+TL;DR (or you prefer manga)  https://cloud.google.com/kubernetes-engine/kubernetes-comic/
 
 This is an opinionated view of the past, present and future of managed compute resources, and how Kubernetes is uniquely positioned to play a significant role in the realisation of the goals of the agile manifestos, in particular challenges in the 'devops' space.
 
