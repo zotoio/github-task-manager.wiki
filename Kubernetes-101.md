@@ -29,7 +29,8 @@ Kubernetes was released as a new open source project to the community/industry t
 
 It has since grown into a comprehensive and flexible platform for container scheduling and deployment management.
 
-Kubernetes has been criticised as being complex, particularly by PaaS vendors.  The new concepts involved are there for reasons that may not be immediately apparent until more complex deployments are required, and the quote "as simple as possible but no simpler" comes to mind.
+Kubernetes has been criticised as being complex, particularly by PaaS vendors.  The new concepts involved are there for reasons that may not be immediately apparent until more complex deployments are required. This quote comes to mind.
+>"as simple as possible but no simpler"
 
 Rather than answering the 'what is k8s?' question directy, let's further summarise some of the history and concepts that led us here:
 
