@@ -1,3 +1,5 @@
+Also published to medium at https://medium.com/@wyvern8/kubernetes-vms-and-docker-101-4e4736239b38
+
 TL;DR (or you prefer manga)  https://cloud.google.com/kubernetes-engine/kubernetes-comic/
 
 This is an opinionated view of the past, present and future of managed compute resources, and how Kubernetes is uniquely positioned to play a significant role in the realisation of the goals of the agile manifestos, in particular those related to challenges in the 'devops' space.
