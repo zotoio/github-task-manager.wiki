@@ -1,6 +1,6 @@
 This is relevant to the usage of the 'Docker' executor, which is a generic way of running adhoc tasks inside containers. 
 
-A number of CI based projects such have the need to both run agents inside docker, as well as run test/other executions inside docker containers.  For example, running a service such as Jenkins inside kubernetes will need to spawn agents, but what if these agents need to in turn run docker based tools?
+A number of CI based projects have the need to both run agents inside docker, as well as run test/other executions inside docker containers.  For example, running a service such as Jenkins inside kubernetes will need to spawn agents, but what if these agents need to in turn run docker based tools?
 
 There are two main approaches to this, and a lack of consensus as to the best way to achieve this.  Either allow the agent to connect to the host docker services (docker outside of docker), or spawn sub-containers via embedded docker services (docker in docker).  To me the docker in docker seems the safest, although it does somewhat obscure what is running due to its nested nature, however we leave the approach up to you with no warranty either way.
 
