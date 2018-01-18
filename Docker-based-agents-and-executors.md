@@ -16,7 +16,7 @@ The advantage is that running `docker ps` for example gives good visibility of w
 An example of this approach is in package.json script `docker-siblings`, which may be suitable if your environment is suitably isolated and you want good visibility.
 
 ## Docker In Docker (dind)
-`docker:dind` is a container mainly used by the docker development team, but implements current best practice of running docker inside another container, so is a good reference point.
+`docker:dind` https://hub.docker.com/_/docker/ is a container mainly used by the docker development team, but implements current best practice of running docker inside another container, so is a good reference point.
 
 Dind provides a minimal docker environment that can start containers within its own container instance.  This means that you will need to hop into this container(s) to diagnose issues in spawned executors.  Given that executors all use cloudwatch to log events, this should not generally be required.
 
