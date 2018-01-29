@@ -1,0 +1,71 @@
+The .githubTaskManager.json file is used to control the automation that is executed in response to a github event.
+
+Each eventType targetted is a top level member of the json file, and must map to a supported github eventType.
+
+## EventType config contains:
+1. **agentGroup** : String used to target a group of agents to handle events for this repo/event type.
+2. **tasks** : Array of task definitions to be executed.  This array is run in parallel.
+
+## Each task definition contains:
+1. **executor** : String name of a supported executor. eg. 'Jenkins' or 'Docker'
+2. **context** : String short unique description of task.
+3. **options** : Object containing config passed to executor function.  The structure of the options is executor specific.
+4. **tasks** : Array(optional) of subtasks to be executed when parent task is completed.  Same structure as parent.
+
+## Executor options
+Here are the supported 'options' for each executor currently supported.
+
+### Jenkins options
+1. **jobName** : String name of Jenkins job to execute in configured Jenkins environment.
+2. **parameters** : Object containing key:value pairs to be passed to Jenkins job.
+
+### Docker options
+1. **image** : String name of image to pull from registry and run.  eg. 'alpine:latest'
+2. **command** : Array of Strings making up command to execute in container. eg. 
+```
+{        
+    "executor": "Docker",
+    "context": "run ls in latest alpine",
+    "options": {
+        "image": "alpine:latest",
+        "command": [
+            "/bin/ls",
+	    "-ltra",
+	    "/bin/ls"
+	]
+    }
+} 
+```
+
+### TeamCity options
+1. **jobName** : String name of Jenkins job to execute in configured Jenkins environment.
+2. **parameters** : Object containing key:value pairs to be passed to Jenkins job.
+
+### Http options
+1. **har** : object in HAR format describing request to make.  Refer to http://www.softwareishard.com/blog/har-12-spec/#request
+2. **validator** : Object(optional) type of validator used to check the response object and determine pass/fail. Currently only supports `validator.type="bodyJson"`.
+
+```
+{
+    "executor": "Http",
+    "context": "check response host header"
+    "options": {
+        "har": {
+            "url": "http://expected.hostname.com.au",
+            "method": "GET",
+            "headers": [
+                {
+                    "name": "accept",
+                    "value": application/json"
+                }   
+            ]   
+        },
+        "validator": {
+	        "type": "bodyJson",
+	        "objectCheckRef": "headers.Host",
+	        "objectCheckRef": "expected.hostname.com.au"
+        }
+    }
+}
+```
+
