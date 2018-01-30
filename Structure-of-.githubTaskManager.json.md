@@ -20,7 +20,7 @@ Each eventType targetted is a top level member of the json file, and must map to
 ## Each task definition contains:
 1. **executor** : String name of a supported executor. eg. 'Jenkins' or 'Docker'
 2. **context** : String short unique description of task.
-3. **options** : Object containing config passed to executor function.  The structure of the options is executor specific.
+3. **options** : Object containing config passed to executor function.  The structure of the options is executor specific. (see below)
 4. **disabled** : Boolean(optional) disable this task and its subtasks temporarily?
 5. **tasks** : Array(optional) of subtasks to be executed when parent task is completed.  Same structure as parent.
 
