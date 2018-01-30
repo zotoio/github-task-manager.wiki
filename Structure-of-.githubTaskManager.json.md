@@ -65,6 +65,7 @@ Here are the supported 'options' for each executor currently supported.
 ### TeamCity options
 1. **jobName** : String name of Jenkins job to execute in configured Jenkins environment.
 2. **parameters** : Object containing key:value pairs to be passed to Jenkins job.
+```
 {
     "executor": "TeamCity",
     "context": "run e2e tests",
@@ -76,6 +77,7 @@ Here are the supported 'options' for each executor currently supported.
         }
     }
 }
+```
 
 ### Http options
 1. **har** : object in HAR format describing request to make.  Refer to http://www.softwareishard.com/blog/har-12-spec/#request
