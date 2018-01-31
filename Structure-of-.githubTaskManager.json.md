@@ -1,9 +1,9 @@
-The .githubTaskManager.json file is used to control the automation that is executed in response to a github event.
+The .githubTaskManager.json file is used to control the automation that is executed in response to a given github event.
 
 Each eventType targetted is a top level member of the json file, and must map to a supported github eventType.
 
 ## EventType config contains:
-1. **agentGroup** : String used to target a group of agents to handle events for this repo/event type.
+1. **agentGroup** : String(optional) used to target a group of agents to handle events for this repo/event type.
 2. **tasks** : Array of task definitions to be executed.  This array is run in parallel.
 
 ```
@@ -22,7 +22,7 @@ Each eventType targetted is a top level member of the json file, and must map to
 2. **context** : String short unique description of task.
 3. **options** : Object containing config passed to executor function.  The structure of the options is executor specific. (see below)
 4. **disabled** : Boolean(optional) disable this task and its subtasks temporarily?
-5. **tasks** : Array(optional) of subtasks to be executed when parent task is completed.  Same structure as parent.
+5. **tasks** : Array(optional) of subtasks to be executed in parallel when parent task is completed.  Same structure as parent.
 
 ## Executor options
 Here are the supported 'options' for each executor currently supported.
