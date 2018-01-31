@@ -1,8 +1,10 @@
-The GitHub Task Manager uses a configuration file in each repository to determine what actions to take. This file is called `.githubTaskManagerConfig` by default.
+This is an introduction to githubTaskManager.json config.   If you are already familiar how tasks are structured and executed, and want a reference guide to supported tasks and options, please see: [Structure of .githubTaskManager](https://github.com/wyvern8/github-task-manager/wiki/Structure-of-.githubTaskManager.json)
+
+The GitHub Task Manager uses a configuration file in each repository to determine what actions to take. This file is called `.githubTaskManagerConfig` by default, and is branched with your code so that you can take branch specific actions.
 
 The contents of this file are a JSON object defining 'tasks' to be performed by the GTM agent, which can include Jenkins jobs, TeamCity builds, Docker commands, HttpRequests, Ping tests, and other tasks defined by the user in an 'Executor'.
 
-An example configuration file is shown below. Note that tasks can themselves also contain an array of 'tasks', which will be executed **after** the main task has completed *"successfully**.
+An example configuration file is shown below. Note that tasks can themselves also contain an array of 'tasks', which will be executed **after** the main task has completed **successfully**.
 
 ```
 {
@@ -51,15 +53,9 @@ An example configuration file is shown below. Note that tasks can themselves als
 }
 ```
 
-In this configuration file, we can see three tasks. The first task, calls a Jenkins job to build and deploy an asset.  This task has two subtasks, which will be executed in parallel once the build and deploy completes - one to run a pentest, and one to perform an accessibility audit.
+In this configuration file, we can see three tasks. The first task, calls a Jenkins job to build and deploy an asset.  This task has two subtasks, which will be executed in parallel once the build and deploy task completes - one to run a pentest, and one to perform an accessibility audit.
 
-Child tasks can nest tasks infinitely, allowing for build chains to be created if desired.
+Child tasks can nest tasks infinitely, allowing for build chains to be created if desired.  If a given task fails, its subtasks will not be executed.  A comment will be added to the pull request to notify you of the failure.
 
-The structure of a task is shown below, with 4 main components:
+For details of supported tasks and options, please see: [Structure of .githubTaskManager](https://github.com/wyvern8/github-task-manager/wiki/Structure-of-.githubTaskManager.json)
 
-* Executor: Which executor should this task be run on
-* Context: Which task should be executed
-* Options: Any parameters required for the task
-* Tasks: Additional tasks to be executed before the main task.
-
-Please see:
