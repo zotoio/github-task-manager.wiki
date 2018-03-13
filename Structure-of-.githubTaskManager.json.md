@@ -64,7 +64,7 @@ Here are the supported 'options' for each executor currently supported.
 ```
 
 ### DockerSonar options
-This is a subclass of the Docker executor.  
+This is a subclass of the Docker executor.  Please ensure that relevant GTM_SONAR_* environment vars are configured for agents.
 
 Pass in BUILD_TYPE as one of: maven, gradle, nodejs.  The remaining options are defined in the executor and are context sensitive.  You can override any options here.
 ```
@@ -77,7 +77,28 @@ Pass in BUILD_TYPE as one of: maven, gradle, nodejs.  The remaining options are 
         }
     }
 } 
- 
+```
+
+### LaunchDarkly options
+Requires a LaunchDarkly (https://launchdarkly.com) account, and env var LAUNCHDARKLY_API_TOKEN configured for agents.
+
+1. **project** : The LaunchDarkly project name.
+2. **environment** : The LaunchDarkly environment name.
+3. **flags** : The LaunchDarkly flags to toggle on/off in given environment. (true=on, false=off)
+
+```
+{
+    "executor": "LaunchDarkly",
+    "context": "Set FeatureFlags",
+    "options": {
+        "project": "myProject",
+        "environment": "dev",
+        "flags": {
+            "testFlagOne": true,
+            "testFlagTwo": false
+        }
+    }
+}
 ```
 
 ### TeamCity options
