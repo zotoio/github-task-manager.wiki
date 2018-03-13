@@ -47,19 +47,37 @@ Here are the supported 'options' for each executor currently supported.
 ### Docker options
 1. **image** : String name of image to pull from registry and run.  eg. 'alpine:latest'
 2. **command** : Array of Strings making up command to execute in container. 
+3. **env**: Dictionary object to be passed to container as environment variables.  Token replacement supported.
 ```
 {        
     "executor": "Docker",
     "context": "run ls in latest alpine",
     "options": {
         "image": "alpine:latest",
-        "command": [
-            "/bin/ls",
-	    "-ltra",
-	    "/bin/ls"
-	]
+        "command": "/bin/ls -ltra /bin/ls"
+	"env": {
+            "MYVAR": "MYVAL",
+            "MYVAR2": "MYVAL2"
+        }
     }
 } 
+```
+
+### DockerSonar options
+This is a subclass of the Docker executor.  
+
+Pass in BUILD_TYPE as one of: maven, gradle, nodejs.  The remaining options are defined in the executor and are context sensitive.  You can override any options here.
+```
+{
+    "executor": "DockerSonar",
+    "context": "Scan PR",
+    "options": {
+        "env": {
+            "BUILD_TYPE": "nodejs"
+        }
+    }
+} 
+ 
 ```
 
 ### TeamCity options
