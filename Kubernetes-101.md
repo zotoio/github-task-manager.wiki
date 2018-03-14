@@ -2,6 +2,8 @@ Also published to medium at https://medium.com/@wyvern8/kubernetes-vms-and-docke
 
 TL;DR (or you prefer manga)  https://cloud.google.com/kubernetes-engine/kubernetes-comic/
 
+An accompanying slide deck: http://slides.com/andrewvaughan/intro-to-kubernetes#/
+
 This is an opinionated view of the past, present and future of managed compute resources, and how Kubernetes is uniquely positioned to play a significant role in the realisation of the goals of the agile manifestos, in particular those related to challenges in the 'devops' space.
 
 Note that the so called 'serverless' and event driven microservices architectures using AWS Lambda, SQS, Kinesis and similar services represent a view of where true cloud native architectures are headed, and some approaches addressed by container management now may be superceded or augmented by new features as both organisations and streaming frameworks mature.
