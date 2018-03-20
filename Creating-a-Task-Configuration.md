@@ -1,6 +1,6 @@
 This is an introduction to githubTaskManager.json config.   If you are already familiar how tasks are structured and executed, and want a reference guide to supported tasks and options, please see: [Structure of .githubTaskManager](https://github.com/wyvern8/github-task-manager/wiki/Structure-of-.githubTaskManager.json)
 
-> The GitHub Task Manager uses a configuration file in each repository to determine what actions to take. This file is called `.githubTaskManagerConfig` by default, and is branched with your code so that you can take branch specific actions.
+> The GitHub Task Manager uses a configuration file in each repository to determine what actions to take. This file is called `.githubTaskManager.json` by default, and is branched with your code so that you can take branch specific actions.
 
 The contents of this file are a JSON object defining 'tasks' to be performed by the GTM agent, which can include Jenkins jobs, TeamCity builds, Docker commands, HttpRequests, Ping tests, and other tasks defined by the user in an 'Executor'.
 
