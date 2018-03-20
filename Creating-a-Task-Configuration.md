@@ -1,4 +1,4 @@
-This is an introduction to githubTaskManager.json config.   If you are already familiar how tasks are structured and executed, and want a reference guide to supported tasks and options, please see: [Structure of .githubTaskManager](https://github.com/wyvern8/github-task-manager/wiki/Structure-of-.githubTaskManager.json)
+This is an introduction to githubTaskManager.json config.   If you are already familiar how tasks are structured and executed, and want a reference guide to supported tasks and options, please see: [Structure of .githubTaskManager.json](https://github.com/wyvern8/github-task-manager/wiki/Structure-of-.githubTaskManager.json)
 
 > The GitHub Task Manager uses a configuration file in each repository to determine what actions to take. This file is called `.githubTaskManager.json` by default, and is branched with your code so that you can take branch specific actions.
 
@@ -57,5 +57,5 @@ In this configuration file, we can see three tasks. The first task, calls a Jenk
 
 > Child tasks can nest tasks infinitely, allowing for build chains to be created if desired.  If a given task fails, its subtasks will not be executed.  A comment will be added to the pull request to notify you of the failure.
 
-For details of supported tasks and options, please see: [Structure of .githubTaskManager](https://github.com/wyvern8/github-task-manager/wiki/Structure-of-.githubTaskManager.json)
+For details of supported tasks and options, please see: [Structure of .githubTaskManager.json](https://github.com/wyvern8/github-task-manager/wiki/Structure-of-.githubTaskManager.json)
 
